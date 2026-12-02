@@ -1,0 +1,28 @@
+Ảnh gốc (mọi nguồn): 5634
+Bị loại khi tuyển chọn: 490
+  - trùng ảnh nhưng khác nhãn: 16
+  - trùng hệt: 177
+  - lớp pin bị loại khỏi bài toán: 297
+Ảnh giữ lại: 5144; nhóm nguồn: 2805; cặp gần trùng (pHash<=6): 80
+
+Ảnh theo nguồn: trashnet=2527, web=3107
+Gán lại nhãn viola77 -> lớp app: aluminium->metal (269), batteries->LOẠI (297), cardboard->cardboard (274), disposable plates->trash (273), glass->glass (294), hard plastic->plastic (280), paper->paper (255), paper towel->trash (291), polystyrene->trash (291), soft plastics->plastic (283), takeaway cups->trash (300)
+
+[trashnet] split cardboard      glass      metal      paper    plastic      trash     tổng  nhóm
+train               280        349        269        412        351         97     1758   145
+val                  60         78         70         90         60         20      378    33
+test                 63         71         70         90         69         20      383    37
+
+[web] split cardboard      glass      metal      paper    plastic      trash     tổng  nhóm
+train               173        192        173        160        357        728     1783  1756
+val                  44         47         44         41         83        162      421   417
+test                 43         47         44         41         83        163      421   417
+
+[tổng] split cardboard      glass      metal      paper    plastic      trash     tổng  nhóm
+train               453        541        442        572        708        825     3541  1901
+val                 104        125        114        131        143        182      799   450
+test                106        118        114        131        152        183      804   454
+
+Ảnh ghép nền sinh ra: train 1420 (dùng để train), val 295 và test 298 (chỉ dùng để đo)
+Ảnh không tách được vật (bỏ qua, không ghép): train 338, val 83, test 85
+Nhóm nằm ở hơn một split: 0

@@ -1,0 +1,108 @@
+model: models/s_nobg.pt
+quy tắc: ngưỡng thấp nhất có accuracy trên ảnh tự quyết (val gốc+ghép) >= 0.95
+ngưỡng chọn: 0.99
+
+== VAL ảnh thật (TrashNet + web) ==
+ảnh: 799
+top-1 accuracy (mọi ảnh, không dùng ngưỡng): 0.8461
+macro-F1: 0.8528
+accuracy theo túi rác (giấy&bìa/thủy tinh/kim loại/nhựa/rác khác): 0.8523
+ngưỡng conf = 0.99: tự quyết 0.6571 số ảnh, accuracy trên ảnh tự quyết = 0.9638, sai nhưng vẫn tự quyết = 19, sai và được đẩy sang kiểm tra tay = 104
+class        prec    rec     f1     n
+cardboard   0.902  0.885  0.893   104
+glass       0.878  0.864  0.871   125
+metal       0.903  0.895  0.899   114
+paper       0.853  0.840  0.846   131
+plastic     0.796  0.818  0.807   143
+trash       0.795  0.808  0.801   182
+confusion (dòng = nhãn thật, cột = dự đoán): cardb glass metal paper plast trash
+cardboard     92     1     0     1     2     8
+glass          0   108     4     5     5     3
+metal          2     3   102     0     4     3
+paper          4     0     1   110     4    12
+plastic        0     8     3     3   117    12
+trash          4     3     3    10    15   147
+
+== VAL TrashNet (nền trắng) ==
+ảnh: 378
+top-1 accuracy (mọi ảnh, không dùng ngưỡng): 0.9392
+macro-F1: 0.9155
+accuracy theo túi rác (giấy&bìa/thủy tinh/kim loại/nhựa/rác khác): 0.9418
+ngưỡng conf = 0.99: tự quyết 0.7804 số ảnh, accuracy trên ảnh tự quyết = 0.9966, sai nhưng vẫn tự quyết = 1, sai và được đẩy sang kiểm tra tay = 22
+class        prec    rec     f1     n
+cardboard   1.000  0.950  0.974    60
+glass       0.916  0.974  0.944    78
+metal       0.985  0.957  0.971    70
+paper       0.956  0.967  0.961    90
+plastic     0.871  0.900  0.885    60
+trash       0.824  0.700  0.757    20
+confusion (dòng = nhãn thật, cột = dự đoán): cardb glass metal paper plast trash
+cardboard     57     0     0     1     1     1
+glass          0    76     0     0     2     0
+metal          0     2    67     0     1     0
+paper          0     0     0    87     1     2
+plastic        0     4     1     1    54     0
+trash          0     1     0     2     3    14
+
+== VAL web (viola77) ==
+ảnh: 421
+top-1 accuracy (mọi ảnh, không dùng ngưỡng): 0.7625
+macro-F1: 0.7412
+accuracy theo túi rác (giấy&bìa/thủy tinh/kim loại/nhựa/rác khác): 0.7720
+ngưỡng conf = 0.99: tự quyết 0.5463 số ảnh, accuracy trên ảnh tự quyết = 0.9217, sai nhưng vẫn tự quyết = 18, sai và được đẩy sang kiểm tra tay = 82
+class        prec    rec     f1     n
+cardboard   0.778  0.795  0.787    44
+glass       0.800  0.681  0.736    47
+metal       0.778  0.795  0.787    44
+paper       0.605  0.561  0.582    41
+plastic     0.741  0.759  0.750    83
+trash       0.792  0.821  0.806   162
+confusion (dòng = nhãn thật, cột = dự đoán): cardb glass metal paper plast trash
+cardboard     35     1     0     0     1     7
+glass          0    32     4     5     3     3
+metal          2     1    35     0     3     3
+paper          4     0     1    23     3    10
+plastic        0     4     2     2    63    12
+trash          4     2     3     8    12   133
+
+== VAL ảnh ghép nền ==
+ảnh: 295
+top-1 accuracy (mọi ảnh, không dùng ngưỡng): 0.5186
+macro-F1: 0.4660
+accuracy theo túi rác (giấy&bìa/thủy tinh/kim loại/nhựa/rác khác): 0.5627
+ngưỡng conf = 0.99: tự quyết 0.3288 số ảnh, accuracy trên ảnh tự quyết = 0.6907, sai nhưng vẫn tự quyết = 30, sai và được đẩy sang kiểm tra tay = 112
+class        prec    rec     f1     n
+cardboard   0.417  0.625  0.500    16
+glass       0.529  0.554  0.541    65
+metal       0.742  0.404  0.523    57
+paper       0.659  0.643  0.651    84
+plastic     0.491  0.519  0.505    54
+trash       0.061  0.105  0.077    19
+confusion (dòng = nhãn thật, cột = dự đoán): cardb glass metal paper plast trash
+cardboard     10     0     1     3     0     2
+glass          0    36     4     9     7     9
+metal          0    10    23     5    10     9
+paper         10     5     1    54    10     4
+plastic        4    11     0     4    28     7
+trash          0     6     2     7     2     2
+
+== VAL gộp ==
+ảnh: 1094
+top-1 accuracy (mọi ảnh, không dùng ngưỡng): 0.7578
+macro-F1: 0.7639
+accuracy theo túi rác (giấy&bìa/thủy tinh/kim loại/nhựa/rác khác): 0.7742
+ngưỡng conf = 0.99: tự quyết 0.5686 số ảnh, accuracy trên ảnh tự quyết = 0.9212, sai nhưng vẫn tự quyết = 49, sai và được đẩy sang kiểm tra tay = 216
+class        prec    rec     f1     n
+cardboard   0.810  0.850  0.829   120
+glass       0.754  0.758  0.756   190
+metal       0.868  0.731  0.794   171
+paper       0.777  0.763  0.770   215
+plastic     0.711  0.736  0.723   197
+trash       0.683  0.741  0.711   201
+confusion (dòng = nhãn thật, cột = dự đoán): cardb glass metal paper plast trash
+cardboard    102     1     1     4     2    10
+glass          0   144     8    14    12    12
+metal          2    13   125     5    14    12
+paper         14     5     2   164    14    16
+plastic        4    19     3     7   145    19
+trash          4     9     5    17    17   149

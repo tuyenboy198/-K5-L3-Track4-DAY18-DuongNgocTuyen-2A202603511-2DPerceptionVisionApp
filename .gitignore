@@ -6,3 +6,8 @@ runs/
 .env
 dataset/labels/*.cache
 /yolo26n.pt
+# dữ liệu tải về và dữ liệu sinh lại được bằng src/prepare_data.py
+data/raw/
+dataset/
+*.pt
+!models/final.pt
